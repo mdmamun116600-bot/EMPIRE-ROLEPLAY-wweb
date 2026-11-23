@@ -1,0 +1,1 @@
+AddCharModel(299, 20001, "admin_skin.dff", "admin_skin.txd");
