@@ -1,394 +1,999 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- SEO Meta Tags for Google Ranking -->
-    <title>Empire Roleplay | Official open.mp & SA-MP Server [PC/Mobile]</title>
-    <meta name="description" content="Empire Roleplay - বাংলাদেশের অন্যতম শীর্ষস্থানীয় GTA San Andreas Multiplayer (open.mp) সার্ভার। পিসি এবং অ্যান্ড্রয়েড মোবাইলে খেলুন সেরা রোলপ্লে অভিজ্ঞতা নিয়ে।">
-    <meta name="keywords" content="Empire Roleplay, Empire RP, SA-MP Bangladesh, open.mp Bangladesh, GTA SA Mobile RP, Bangladesh GTA RP Server">
-    <meta name="author" content="Empire Roleplay">
-    <meta name="robots" content="index, follow">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Empire Roleplay — GTA SA-MP / open.mp সার্ভার [PC ও মোবাইল]</title>
+<meta name="description" content="Empire Roleplay — বাংলাদেশের GTA San Andreas Multiplayer (open.mp) রোলপ্লে সার্ভার। পিসি ও অ্যান্ড্রয়েড মোবাইলে খেলুন। সার্ভার আইপি: 15.235.128.112:7033" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#06030e;
+    --bg-2:#0c0619;
+    --surface:#120a24;
+    --surface-2:#1a0e33;
+    --line:rgba(192,132,252,.16);
+    --line-strong:rgba(192,132,252,.35);
+    --text:#f4f4f8;
+    --muted:#b3a8cc;
+    --muted-2:#8478a3;
+    --brand:#a855f7;
+    --brand-soft:#c084fc;
+    --brand-deep:#7e22ce;
+    --green:#22c55e;
+    --discord:#5865f2;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--text);background:radial-gradient(900px 500px at 85% -5%,rgba(168,85,247,.16),transparent 60%),radial-gradient(700px 420px at -10% 22%,rgba(126,34,206,.12),transparent 60%),radial-gradient(800px 500px at 50% 108%,rgba(139,92,246,.10),transparent 60%),var(--bg);
+    font-family:"Hind Siliguri","Rajdhani",system-ui,sans-serif;
+    line-height:1.65;overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .en{font-family:"Rajdhani","Hind Siliguri",sans-serif;letter-spacing:.04em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 
-    <!-- Open Graph for Discord / Facebook Link Preview -->
-    <meta property="og:title" content="Empire Roleplay - GTA SA-MP [PC/Mobile]">
-    <meta property="og:description" content="Join the most active roleplay server in Bangladesh. Direct connect IP: 151.243.226.35:7777">
-    <meta property="og:image" content="logo.png">
-    <meta property="og:type" content="website">
+  /* ---------- Nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(6,3,14,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+  .brand img{width:40px;height:40px;border-radius:10px;object-fit:cover;box-shadow:0 0 0 1px var(--line-strong),0 0 18px rgba(168,85,247,.45)}
+  .brand b{font-family:"Rajdhani",sans-serif;font-size:1.22rem;letter-spacing:.08em;line-height:1}
+  .brand b span{color:var(--brand-soft)}
+  .brand small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+  nav.links{display:flex;gap:4px;margin-left:auto}
+  nav.links a{
+    text-decoration:none;color:var(--muted);font-weight:600;font-size:.98rem;
+    padding:10px 13px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.links a{position:relative}nav.links a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:2px;border-radius:2px;background:var(--brand-soft);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}nav.links a:hover{color:var(--text);background:rgba(168,85,247,.08)}nav.links a:hover::after{transform:scaleX(1)}
+  .nav-discord{
+    margin-left:8px;background:var(--discord);color:#fff;text-decoration:none;font-weight:700;
+    padding:10px 18px;border-radius:9px;min-height:42px;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  }
+  .nav-discord:hover{background:#4752c4}
+  .nav-discord svg{width:19px;height:19px;fill:currentColor}
+  .lang-switch{
+    display:flex;gap:2px;background:rgba(168,85,247,.07);border:1px solid var(--line);
+    border-radius:999px;padding:3px;flex-shrink:0;margin-left:8px;
+  }
+  .lang-switch button{
+    font:inherit;font-weight:700;font-size:.88rem;line-height:1;border:none;cursor:pointer;
+    background:transparent;color:var(--muted);padding:8px 13px;border-radius:999px;min-height:36px;min-width:52px;
+  }
+  .lang-switch button[aria-pressed="true"]{background:var(--brand);color:#fff;box-shadow:0 4px 16px rgba(168,85,247,.5)}
+  html[lang="en"] body{font-family:"Rajdhani","Hind Siliguri",system-ui,sans-serif}
+  html[lang="en"] .hero-sub,html[lang="en"] .feat p,html[lang="en"] .steps p,html[lang="en"] details.faq-item .a{line-height:1.6}
+  @media (max-width:760px){ nav.links{display:none} .nav-discord{margin-left:0} .lang-switch{margin-left:auto} .nav-discord span{display:none} .nav-discord{padding:10px 12px} }
 
-    <!-- Google Fonts & FontAwesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  /* ---------- Hero ---------- */
+  .hero{position:relative}
+  .hero{overflow:hidden}
+  /* Background video — muted, looping, no controls, never clickable */
+  .hero-bg-video{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#06030e}
+  .hero-bg-video .hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+  .hero-bg-video iframe{position:absolute;top:-100%;left:-100%;width:300%;height:300%;border:0;pointer-events:none;filter:brightness(1.12) saturate(1.15) contrast(1.05)}
+  .hero-bg-video::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,3,14,.28) 0%,rgba(88,28,135,.12) 34%,rgba(6,3,14,.52) 62%,rgba(6,3,14,.88) 84%,var(--bg) 100%)}
+  .hero-banner{position:relative;height:min(52vw,500px);min-height:250px;overflow:hidden;background:transparent}
+  .hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:0}@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.09) translateY(-8px)}}.hero-banner::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.08) 3px 4px)}
+  .hero-banner::after{
+    content:"";position:absolute;inset:0;z-index:1;
+    background:linear-gradient(180deg,rgba(6,3,14,.10) 0%,rgba(6,3,14,0) 32%,rgba(88,28,135,.07) 62%,rgba(6,3,14,.28) 84%,transparent 100%);
+  }
+  .hero-body{position:relative;text-align:center;margin-top:-118px;padding-bottom:8px;z-index:2}
+  .hero-logo{
+    width:148px;height:148px;border-radius:27px;object-fit:cover;position:relative;z-index:1;border:3px solid var(--bg);
+    border:1px solid var(--line-strong);
+    box-shadow:0 18px 50px rgba(0,0,0,.65);
+    background:#000;
+  }
+  .live-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line-strong);background:rgba(168,85,247,.12);color:#e9d5ff;
+    padding:7px 16px;border-radius:999px;font-weight:600;font-size:.92rem;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  h1{
+    font-family:"Bebas Neue","Rajdhani",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.4rem,9vw,6.2rem);line-height:.95;letter-spacing:.05em;margin:18px 0 6px;
+  }
+  h1 .accent{color:var(--brand-soft);text-shadow:0 0 34px rgba(168,85,247,.55)}
+  .hero-sub{color:var(--muted);font-size:clamp(1.02rem,2.4vw,1.22rem);max-width:660px;margin:10px auto 0}
+  .hero-sub b{color:var(--text)}
 
-    <style>
-        :root {
-            --primary: #c084fc;
-            --primary-glow: rgba(192, 132, 252, 0.4);
-            --bg-dark: #08090d;
-            --card-bg: rgba(16, 18, 27, 0.85);
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --discord: #5865F2;
-        }
+  .cta-row{display:flex;gap:13px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;font-size:1.05rem;
+    padding:13px 26px;border-radius:11px;min-height:52px;border:1px solid transparent;cursor:pointer;
+    transition:transform .18s ease,background .18s ease,border-color .18s ease;
+  }
+  .btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+  .btn-discord{background:var(--discord);color:#fff;box-shadow:0 10px 28px rgba(88,101,242,.35)}
+  .btn-discord:hover{background:#4752c4;transform:translateY(-2px)}
+  .btn-play{background:linear-gradient(135deg,var(--brand) 0%,var(--brand-deep) 100%);color:#fff;box-shadow:0 10px 32px rgba(168,85,247,.5)}
+  .btn-play:hover{transform:translateY(-2px);box-shadow:0 14px 38px rgba(168,85,247,.65);filter:brightness(1.1)}
+  .btn-ghost{background:rgba(168,85,247,.06);border-color:var(--line);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--line-strong);transform:translateY(-2px);background:rgba(168,85,247,.12)}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  /* IP card */
+  .ip-card{
+    margin:30px auto 0;max-width:600px;background:linear-gradient(135deg,rgba(168,85,247,.12),var(--surface) 55%);border:1px solid var(--line-strong);
+    border-radius:var(--radius);padding:18px 20px;display:flex;align-items:center;gap:16px;text-align:left;
+    box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 34px rgba(168,85,247,.16);
+  }
+  .ip-info{min-width:0;flex:1}
+  .ip-info small{color:var(--brand-soft);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:7px;font-weight:600}
+  .ip-value{
+    font-family:"Rajdhani",monospace;font-weight:700;font-size:clamp(1.25rem,4.6vw,1.6rem);letter-spacing:.06em;
+    margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .copy-btn{
+    background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 8px 22px rgba(168,85,247,.4);border:none;font:inherit;font-weight:700;font-size:1rem;
+    padding:12px 20px;border-radius:10px;min-height:48px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  }
+  .copy-btn:hover{filter:brightness(1.12)}
+  .copy-btn svg{width:17px;height:17px;fill:currentColor}
+  .ip-hint{color:var(--muted-2);font-size:.9rem;margin-top:12px}
+  @media (max-width:520px){ .ip-card{flex-direction:column;text-align:center} .ip-info small{justify-content:center} .copy-btn{width:100%;justify-content:center} }
 
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Rajdhani', 'Tiro Bangla', sans-serif;
-            overflow-x: hidden;
-            background-image: radial-gradient(circle at 50% 15%, rgba(168, 85, 247, 0.12), transparent 55%);
-            min-height: 100vh;
-        }
+  /* Stats strip */
+  .stats{
+    margin:44px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;max-width:900px;
+  }
+  .stat{background:var(--bg-2);padding:20px 12px;text-align:center}
+  .stat b{font-family:"Rajdhani",sans-serif;font-size:1.45rem;display:block;letter-spacing:.05em}
+  .stat b em{font-style:normal;color:var(--brand-soft)}
+  .stat span{color:var(--muted);font-size:.92rem}
+  @media (max-width:640px){ .stats{grid-template-columns:repeat(2,1fr)} }
 
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
+  /* ---------- Sections ---------- */
+  main{counter-reset:sec}section.block{padding:78px 0 8px;counter-increment:sec}
+  .sec-head{max-width:680px;margin-bottom:34px;position:relative;padding-top:8px}.sec-head::before{content:"0" counter(sec);position:absolute;top:-26px;left:-6px;z-index:-1;font-family:"Bebas Neue","Rajdhani",sans-serif;font-size:5.2rem;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(192,132,252,.22)}.sec-head.center::before{left:50%;transform:translateX(-50%)}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .sec-tag{color:var(--brand-soft);font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;display:inline-flex;align-items:center;gap:10px}.sec-tag::before{content:"";width:26px;height:2px;background:var(--brand);border-radius:2px;box-shadow:0 0 10px rgba(168,85,247,.8)}.sec-head.center .sec-tag::after{content:"";width:26px;height:2px;background:var(--brand);border-radius:2px;box-shadow:0 0 10px rgba(168,85,247,.8)}
+  h2{font-size:clamp(1.7rem,4.4vw,2.35rem);line-height:1.25;margin:8px 0 10px;font-weight:700}
+  .sec-head p{color:var(--muted);margin:0;font-size:1.05rem}
 
-        /* Hero Section */
-        .hero {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 50px 0 30px;
-        }
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){ .feat-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:580px){ .feat-grid{grid-template-columns:1fr} }
+  .feat{
+    background:linear-gradient(160deg,rgba(168,85,247,.07),var(--surface) 55%);border:1px solid var(--line);padding:26px 24px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%);transition:transform .2s ease,background .2s ease;
+  }
+  .feat:hover{transform:translateY(-4px);background:linear-gradient(160deg,rgba(168,85,247,.14),var(--surface) 60%)}
+  .feat .ic{
+    width:48px;height:48px;border-radius:10px;transform:rotate(45deg);background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.35);box-shadow:0 0 20px rgba(168,85,247,.2);
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+  }
+  .feat .ic svg{width:24px;height:24px;fill:var(--brand-soft);transform:rotate(-45deg)}
+  .feat h3{margin:0 0 8px;font-size:1.18rem}
+  .feat p{margin:0;color:var(--muted);font-size:.99rem}
 
-        /* Real Server Logo Display */
-        .server-logo {
-            width: 150px;
-            height: auto;
-            margin-bottom: 25px;
-            filter: drop-shadow(0 0 20px rgba(168, 85, 247, 0.6));
-            animation: pulseLogo 3s ease-in-out infinite alternate;
-        }
+  /* Showcase */
+  .show-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){ .show-grid{grid-template-columns:1fr} }
+  figure.show{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}figure.show:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:0 20px 44px rgba(0,0,0,.5),0 0 30px rgba(168,85,247,.18)}figure.show img{transition:transform .5s ease}figure.show:hover img{transform:scale(1.05)}
+  figure.show img{width:100%;aspect-ratio:16/8.2;object-fit:cover}
+  figure.show figcaption{padding:18px 20px 20px}
+  figure.show h3{margin:0 0 6px;font-size:1.15rem}
+  figure.show p{margin:0;color:var(--muted);font-size:.97rem}
+  .tagchip{
+    display:inline-block;margin-bottom:10px;font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    color:#e9d5ff;background:rgba(168,85,247,.14);border:1px solid rgba(168,85,247,.3);padding:4px 11px;border-radius:999px;
+  }
 
-        @keyframes pulseLogo {
-            0% {
-                transform: scale(1);
-                filter: drop-shadow(0 0 15px rgba(168, 85, 247, 0.4));
-            }
-            100% {
-                transform: scale(1.03);
-                filter: drop-shadow(0 0 30px rgba(192, 132, 252, 0.8));
-            }
-        }
+  /* Staff Team */
+  .staff-lead{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:780px;margin:0 auto 18px}
+  .staff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media (max-width:900px){ .staff-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:580px){ .staff-lead,.staff-grid{grid-template-columns:1fr} }
+  .staff-card{
+    background:linear-gradient(180deg,color-mix(in srgb,var(--sc,#a855f7) 9%,transparent),var(--surface) 46%);border:1px solid var(--line);border-radius:6px;padding:30px 22px 32px;text-align:center;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease;position:relative;overflow:hidden;
+  }
+  .staff-card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--sc,#a855f7),transparent)}.staff-card::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:10px;width:110px;height:14px;opacity:.28;background:repeating-linear-gradient(90deg,var(--sc,#a855f7) 0 2px,transparent 2px 5px,var(--sc,#a855f7) 5px 6px,transparent 6px 10px,var(--sc,#a855f7) 10px 13px,transparent 13px 15px)}
+  .staff-card:hover{border-color:color-mix(in srgb,var(--sc,#a855f7) 55%,transparent);transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 28px color-mix(in srgb,var(--sc,#a855f7) 22%,transparent)}
+  .staff-card.is-lead{padding:34px 24px 34px;background:linear-gradient(180deg,rgba(168,85,247,.14),var(--surface) 55%);border-color:var(--line-strong)}
+  .staff-avatar{
+    width:86px;height:86px;margin:0 auto 14px;border-radius:22px;overflow:hidden;box-shadow:0 0 0 5px color-mix(in srgb,var(--sc,#a855f7) 14%,transparent),0 10px 26px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.14),transparent 55%),var(--surface-2);
+    border:2px solid var(--sc,#a855f7);color:var(--sc,#c084fc);
+    font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.55rem;letter-spacing:.06em;position:relative;
+  }
+  .staff-card.is-lead .staff-avatar{width:100px;height:100px;font-size:1.8rem;border-radius:26px}
+  .staff-avatar svg{width:36px;height:36px;fill:currentColor;opacity:.9}
+  .staff-avatar img{width:100%;height:100%;object-fit:cover}
+  .staff-grid.four{grid-template-columns:repeat(4,1fr)}
+  @media (max-width:900px){ .staff-grid.four{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:580px){ .staff-grid.four{grid-template-columns:1fr} }
+  .staff-status{position:absolute;right:2px;bottom:4px;width:16px;height:16px;border-radius:50%;background:var(--surface);display:flex;align-items:center;justify-content:center}
+  .staff-status i{width:10px;height:10px;border-radius:50%;background:var(--muted-2);display:block}
+  .staff-status.on i{background:var(--green);box-shadow:0 0 8px var(--green)}
+  .role-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--sc,#e9d5ff);background:color-mix(in srgb,var(--sc,#a855f7) 14%,transparent);border:1px solid color-mix(in srgb,var(--sc,#a855f7) 38%,transparent);
+    padding:5px 12px;border-radius:4px;margin-bottom:12px;
+  }
+  .staff-card h3{margin:0 0 4px;font-size:1.22rem;line-height:1.3}
+  .staff-card.is-lead h3{font-size:1.38rem}
+  .staff-name-ph{color:var(--muted-2);font-style:normal}
+  .staff-desc{margin:0;color:var(--muted);font-size:.94rem;line-height:1.55;min-height:2.9em}
+  .staff-discord{
+    margin-top:16px;display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.92rem;font-weight:600;
+    background:var(--bg-2);border:1px solid var(--line);padding:8px 14px;border-radius:999px;max-width:100%;
+  }
+  .staff-discord svg{width:16px;height:16px;fill:#a78bfa;flex-shrink:0}
+  .staff-discord span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .staff-tier-label{display:flex;align-items:center;gap:14px;max-width:780px;margin:34px auto 16px;color:var(--brand-bright);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+  .staff-tier-label::before,.staff-tier-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line-strong),transparent)}
+  .staff-tier-label:first-of-type{margin-top:0}
+  .staff-cta{margin-top:30px;text-align:center;background:linear-gradient(160deg,rgba(168,85,247,.10),var(--surface));border:1px dashed rgba(192,132,252,.45);border-radius:var(--radius);padding:26px 22px}
+  .staff-cta h3{margin:0 0 6px;font-size:1.2rem}
+  .staff-cta p{margin:0 auto 16px;color:var(--muted);max-width:520px;font-size:.98rem}
 
-        .badge {
-            background: rgba(192, 132, 252, 0.12);
-            border: 1px solid var(--primary);
-            color: var(--primary);
-            padding: 6px 16px;
-            border-radius: 50px;
-            font-size: 0.95rem;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-            display: inline-block;
-        }
+  /* How to join */
+  .join-box{background:linear-gradient(180deg,rgba(168,85,247,.06),var(--surface));border:1px solid var(--line-strong);border-radius:18px;padding:28px;max-width:860px;margin:0 auto;box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 40px rgba(168,85,247,.08)}
+  .tabs{display:flex;gap:8px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:5px;max-width:420px;margin:0 auto 26px}
+  .tab{
+    flex:1;font:inherit;font-weight:700;font-size:1rem;padding:11px 10px;min-height:48px;border-radius:9px;border:none;cursor:pointer;
+    background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  }
+  .tab svg{width:19px;height:19px;fill:currentColor}
+  .tab[aria-selected="true"]{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 6px 20px rgba(168,85,247,.45)}
+  .steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:step}
+  .steps li{display:flex;gap:16px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .steps .n{
+    flex-shrink:0;width:38px;height:38px;border-radius:50%;background:rgba(168,85,247,.15);border:1px solid rgba(168,85,247,.4);
+    color:var(--brand-soft);font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.15rem;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .steps h3{margin:0 0 3px;font-size:1.08rem}
+  .steps p{margin:0;color:var(--muted);font-size:.98rem}
+  .steps code{
+    font-family:"Rajdhani",monospace;background:rgba(168,85,247,.14);color:#e9d5ff;
+    padding:2px 9px;border-radius:6px;font-size:1.02rem;letter-spacing:.05em;white-space:nowrap;
+  }
+  .join-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
 
-        h1 {
-            font-size: 3.8rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            line-height: 1.1;
-            margin-bottom: 15px;
-            text-shadow: 0 0 25px var(--primary-glow);
-        }
+  /* FAQ */
+  .faq{max-width:760px;margin:0 auto;display:grid;gap:12px}
+  details.faq-item{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}details.faq-item[open]{border-color:var(--line-strong);box-shadow:0 0 24px rgba(168,85,247,.12)}
+  details.faq-item summary{
+    cursor:pointer;padding:18px 22px;font-weight:700;font-size:1.05rem;list-style:none;
+    display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:56px;
+  }
+  details.faq-item summary::-webkit-details-marker{display:none}
+  details.faq-item summary .arr{color:var(--brand-soft);font-size:1.3rem;line-height:1;transition:transform .2s}
+  details.faq-item[open ] summary .arr{transform:rotate(45deg)}
+  details.faq-item .a{padding:0 22px 20px;color:var(--muted)}
+  details.faq-item .a p{margin:0}
 
-        h1 span {
-            color: var(--primary);
-        }
+  /* Final CTA */
+  .final{
+    margin:80px 0 0;border:1px solid var(--line-strong);border-radius:20px;text-align:center;box-shadow:0 0 60px rgba(168,85,247,.14);
+    padding:52px 24px;position:relative;overflow:hidden;background:var(--surface);
+  }
+  .final::before{
+    content:"";position:absolute;inset:0;opacity:.28;
+    background:url("assets/show-3.webp") center/cover no-repeat;
+  }
+  .final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,10,36,.55),rgba(18,10,36,.94))}
+  .final > *{position:relative;z-index:1}
+  .final img{width:92px;height:92px;border-radius:20px;margin:0 auto 18px;object-fit:cover;border:1px solid var(--line-strong)}
+  .final h2{margin:0 0 10px}
+  .final p{color:#d9d2ee;max-width:520px;margin:0 auto}
 
-        .subtitle {
-            font-size: 1.25rem;
-            color: var(--text-muted);
-            max-width: 650px;
-            line-height: 1.6;
-            margin-bottom: 35px;
-        }
+  footer{border-top:1px solid var(--line);margin-top:70px;padding:30px 0 38px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;color:var(--muted);font-size:.95rem}
+  .foot-links{display:flex;gap:6px;flex-wrap:wrap}
+  .foot-links a{color:var(--muted);text-decoration:none;padding:8px 11px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+  .foot-links a:hover{color:var(--text);background:rgba(168,85,247,.08)}
 
-        /* Buttons */
-        .btn-group {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
+  ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--brand-deep),var(--brand));border-radius:99px;border:2px solid var(--bg)}
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand-deep),var(--brand-soft),#f0abfc);z-index:200;box-shadow:0 0 12px rgba(168,85,247,.8)}
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+  .ticker{margin:38px auto 0;max-width:900px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .ticker-track{display:flex;width:max-content;animation:tickmove 26s linear infinite;font-family:"Rajdhani",sans-serif;font-weight:700;letter-spacing:.22em;font-size:.82rem;color:var(--brand-soft);text-transform:uppercase;white-space:nowrap}
+  .ticker-track span{padding:0 18px}.ticker-track i{font-style:normal;color:var(--brand)}
+  @keyframes tickmove{to{transform:translateX(-50%)}}
+  .hero-watermark{position:absolute;left:50%;top:2px;transform:translateX(-50%);z-index:1;pointer-events:none;user-select:none;font-family:"Bebas Neue","Rajdhani",sans-serif;font-size:clamp(6rem,19vw,15rem);line-height:.9;letter-spacing:.06em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(192,132,252,.20)}
+  .hero-logo-wrap{width:158px;height:158px;margin:0 auto 16px;position:relative;display:flex;align-items:center;justify-content:center}
+  .hero-logo-wrap::before{content:"";position:absolute;inset:0;border-radius:32px;background:conic-gradient(from 0deg,var(--brand),#f0abfc,var(--brand-deep),#8b5cf6,var(--brand));animation:spinring 7s linear infinite}
+  @keyframes spinring{to{transform:rotate(360deg)}}
+  #toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);z-index:100;
+    background:var(--green);color:#04150a;font-weight:700;padding:13px 24px;border-radius:999px;
+    box-shadow:0 14px 34px rgba(0,0,0,.55);opacity:0;transition:transform .3s ease,opacity .3s ease;pointer-events:none;
+    max-width:calc(100vw - 32px);text-align:center;
+  }
+  #toast.show{transform:translate(-50%,0);opacity:1}
 
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 28px;
-            font-size: 1.1rem;
-            font-weight: 700;
-            border-radius: 8px;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-
-        .btn-discord {
-            background: var(--discord);
-            color: #fff;
-            box-shadow: 0 4px 20px rgba(88, 101, 242, 0.4);
-        }
-
-        .btn-discord:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 25px rgba(88, 101, 242, 0.6);
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-        }
-
-        .btn-outline:hover {
-            background: var(--primary);
-            color: #000;
-            transform: translateY(-3px);
-        }
-
-        /* IP / Server Info Box */
-        .ip-card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 20px 30px;
-            margin-top: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            max-width: 550px;
-            width: 100%;
-        }
-
-        .ip-text {
-            text-align: left;
-        }
-
-        .ip-text small {
-            color: var(--text-muted);
-            text-transform: uppercase;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            background: #22c55e;
-            border-radius: 50%;
-            display: inline-block;
-            box-shadow: 0 0 8px #22c55e;
-        }
-
-        .ip-text p {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: 1.5px;
-            margin-top: 4px;
-        }
-
-        .copy-btn {
-            background: rgba(255, 255, 255, 0.08);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            color: #fff;
-            padding: 10px 18px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: 0.2s;
-            font-size: 0.95rem;
-        }
-
-        .copy-btn:hover {
-            background: var(--primary);
-            color: #000;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 60px 0;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            border-radius: 12px;
-            padding: 30px;
-            text-align: left;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-        }
-
-        .card i {
-            font-size: 2.2rem;
-            color: var(--primary);
-            margin-bottom: 18px;
-        }
-
-        .card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            line-height: 1.5;
-            font-size: 1rem;
-        }
-
-        /* Toast Alert */
-        #toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: #10b981;
-            color: #000;
-            font-weight: 700;
-            padding: 12px 24px;
-            border-radius: 50px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
-            transition: 0.3s ease;
-            opacity: 0;
-            pointer-events: none;
-            z-index: 1000;
-        }
-
-        #toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
-
-        /* Footer */
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 30px 0;
-            text-align: center;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            h1 { font-size: 2.5rem; }
-            .ip-card { flex-direction: column; text-align: center; }
-            .ip-text { text-align: center; }
-            .ip-text small { justify-content: center; }
-        }
-    </style>
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .dot{animation:none}.hero-banner img,.hero-logo-wrap::before,.ticker-track{animation:none !important}.rv{opacity:1;transform:none}
+    .hero-bg-video iframe{display:none}
+    *{transition:none !important}
+  }
+</style>
 </head>
 <body>
 
-    <div class="container">
-        <!-- Hero Section -->
-        <section class="hero">
-            <!-- Server Logo -->
-            <img src="logo.png" alt="Empire Roleplay Official Logo" class="server-logo">
-            
-            <span class="badge">SA-MP & open.mp Roleplay</span>
-            <h1>EMPIRE <span>ROLEPLAY</span></h1>
-            <p class="subtitle">
-                বাংলাদেশের শীর্ষস্থানীয় GTA San Andreas Multiplayer সার্ভার। পিসি এবং অ্যান্ড্রয়েড মোবাইল দুই প্ল্যাটফর্ম থেকেই আমাদের সাথে যুক্ত হয়ে বাস্তবসম্মত রোলপ্লের অভিজ্ঞতা নিন।
-            </p>
-
-            <div class="btn-group">
-                <a href="https://discord.gg/BrJYJrKnMu" target="_blank" class="btn btn-discord">
-                    <i class="fa-brands fa-discord"></i> জয়েন ডিসকর্ড
-                </a>
-                <a href="#connect" class="btn btn-outline">
-                    <i class="fa-solid fa-gamepad"></i> সার্ভার কানেক্ট
-                </a>
-            </div>
-
-            <!-- Server IP Copy Box -->
-            <div class="ip-card" id="connect">
-                <div class="ip-text">
-                    <small><span class="status-dot"></span> Server Online • 7033</small>
-                    <p id="serverIP">15.235.128.112:7033</p>
-                </div>
-                <button class="copy-btn" onclick="copyIP()">
-                    <i class="fa-regular fa-copy"></i> কপি আইপি
-                </button>
-            </div>
-        </section>
-
-        <!-- Features Section -->
-        <section class="features">
-            <div class="grid">
-                <div class="card">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                    <h3>পিসি ও মোবাইল সাপোর্ট</h3>
-                    <p>যেকোনো সাধারণ অ্যান্ড্রয়েড ফোন অথবা কম্পিউটার থেকে খুব সহজেই ল্যাগ ছাড়া আমাদের সার্ভারে প্লে করতে পারবেন।</p>
-                </div>
-                <div class="card">
-                    <i class="fa-solid fa-building-shield"></i>
-                    <h3>কাস্টম সিস্টেম ও স্ক্রিপ্ট</h3>
-                    <p>আধুনিক ইকোনমি, পুলিশ, রিয়েল এস্টেট, কাস্টম ফ্র্যাকশন এবং বাস্তবসম্মত জব সিস্টেমের সমন্বয়ে তৈরি এক অনন্য গেমপ্লে।</p>
-                </div>
-                <div class="card">
-                    <i class="fa-solid fa-users"></i>
-                    <h3>সক্রিয় কমিউনিটি</h3>
-                    <p>নিয়মিত টুর্নামেন্ট, ইভেন্ট এবং ২৪/৭ সাপোর্ট টিম। যেকোনো সমস্যায় সাহায্য পেতে আমাদের ডিসকর্ড উন্মুক্ত।</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <p>&copy; 2026 Empire Roleplay. All Rights Reserved. Hosted with open.mp.</p>
-        </footer>
+<div id="progress" aria-hidden="true"></div>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Empire Roleplay — হোম" data-i18n-aria="brand_aria">
+      <img src="logo.png" alt="" />
+      <span><b>EMPIRE <span>RP</span></b><small>Roleplay Server</small></span>
+    </a>
+    <nav class="links" aria-label="প্রধান মেনু" data-i18n-aria="nav_aria">
+      <a href="#features" data-i18n="nav_features">ফিচার</a>
+      <a href="#life" data-i18n="nav_life">শহরের জীবন</a>
+      <a href="#staff" data-i18n="nav_staff">স্টাফ টিম</a>
+      <a href="#join" data-i18n="nav_join">কীভাবে জয়েন করবে</a>
+      <a href="#faq" data-i18n="nav_faq">জিজ্ঞাসা</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+      <button type="button" data-lang-btn="bn" aria-pressed="true">বাংলা</button>
+      <button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
     </div>
+    <a class="nav-discord" href="https://discord.gg/BrJYJrKnMu" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg>
+      <span data-i18n="nav_discord">ডিসকর্ড</span>
+    </a>
+  </div>
+</header>
 
-    <!-- Toast Notification -->
-    <div id="toast">আইপি কপি করা হয়েছে! গেম লঞ্চারে পেস্ট করুন।</div>
+<main id="top">
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="hero-bg-video" aria-hidden="true">
+      <img class="hero-poster" src="IMG_20261110_235049.png" alt="" />
+      <iframe src="https://www.youtube-nocookie.com/embed/u_hRFUJ21Yc?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=u_hRFUJ21Yc&amp;controls=0&amp;disablekb=1&amp;fs=0&amp;modestbranding=1&amp;playsinline=1&amp;rel=0&amp;iv_load_policy=3&amp;showinfo=0" title="Empire Roleplay — background video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" tabindex="-1"></iframe>
+    </div>
+    <div class="hero-watermark" aria-hidden="true">EMPIRE</div>
+    <div class="hero-banner">
+      <img src="IMG_20261110_235049.png" alt="Empire Roleplay ব্যানার — Los Santos শহরের পটভূমিতে সার্ভারের লোগো, স্পোর্টস কার ও হেলিকপ্টার" data-i18n-alt="banner_alt" />
+    </div>
+    <div class="wrap hero-body">
+      <div class="hero-logo-wrap"><img class="hero-logo" src="logo.png" alt="Empire Roleplay অফিসিয়াল লোগো" data-i18n-alt="logo_alt" /></div>
+      <div>
+        <span class="live-badge" data-i18n="hero_badge">SA-MP &amp; open.mp রোলপ্লে সার্ভার</span>
+      </div>
+      <h1>Empire <span class="accent">Roleplay</span></h1>
+      <p class="hero-sub" data-i18n-html="hero_sub">বাংলাদেশের অন্যতম শীর্ষস্থানীয় <b>GTA San Andreas Multiplayer</b> সার্ভার। পিসি ও অ্যান্ড্রয়েড মোবাইল — দুই প্ল্যাটফর্ম থেকেই যুক্ত হয়ে নাও বাস্তবসম্মত রোলপ্লের অভিজ্ঞতা।</p>
 
-    <script>
-        function copyIP() {
-            const ipText = document.getElementById("serverIP").innerText;
-            navigator.clipboard.writeText(ipText).then(() => {
-                const toast = document.getElementById("toast");
-                toast.classList.add("show");
-                setTimeout(() => {
-                    toast.classList.remove("show");
-                }, 2500);
-            }).catch(err => {
-                console.error("কপি করতে সমস্যা হয়েছে: ", err);
-            });
-        }
-    </script>
+      <div class="cta-row">
+        <a class="btn btn-discord" href="https://discord.gg/BrJYJrKnMu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg>
+          <span data-i18n="hero_discord">ডিসকর্ডে জয়েন করো</span>
+        </a>
+        <a class="btn btn-play" href="samp://15.235.128.112:7033">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+          <span data-i18n="hero_connect">সরাসরি কানেক্ট</span>
+        </a>
+        <a class="btn btn-ghost" href="#join" data-i18n="hero_how">কীভাবে খেলবে?</a>
+      </div>
+
+      <div class="ip-card" id="connect">
+        <div class="ip-info">
+          <small data-i18n="ip_label">সার্ভার আইপি · পোর্ট 7033</small>
+          <div class="ip-value en" id="serverIP">15.235.128.112:7033</div>
+        </div>
+        <button class="copy-btn" type="button" data-copy-ip>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+          <span data-i18n="ip_copy">কপি আইপি</span>
+        </button>
+      </div>
+      <p class="ip-hint" data-i18n="ip_hint">আইপি কপি করে SA-MP / open.mp লঞ্চারে পেস্ট করলেই সার্ভারে ঢুকে যাবে।</p>
+
+      <div class="stats" role="list" aria-label="সার্ভারের তথ্য" data-i18n-aria="stats_aria">
+        <div class="stat" role="listitem"><b>PC <em>+</em> Android</b><span data-i18n="stat1">দুই প্ল্যাটফর্মেই খেলা যায়</span></div>
+        <div class="stat" role="listitem"><b>open<em>.mp</em></b><span data-i18n="stat2">আধুনিক ও স্থিতিশীল ইঞ্জিন</span></div>
+        <div class="stat" role="listitem"><b class="en">7033</b><span data-i18n="stat3">সার্ভার পোর্ট</span></div>
+        <div class="stat" role="listitem"><b data-i18n-html="stat4v">২৪<em>/</em>৭</b><span data-i18n="stat4">সাপোর্ট টিম ডিসকর্ডে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Los Santos</span><i>◆</i><span>PC + Android</span><i>◆</i><span>open.mp</span><i>◆</i><span>Roleplay</span><i>◆</i><span>Empire RP</span><i>◆</i><span>Los Santos</span><i>◆</i><span>PC + Android</span><i>◆</i><span>open.mp</span><i>◆</i><span>Roleplay</span><i>◆</i><span>Empire RP</span><i>◆</i></div></div></div>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag" data-i18n="feat_tag">কেন Empire?</span>
+        <h2 data-i18n="feat_title">শুধু গেম না — একটা পুরো শহর, তোমার চরিত্রের জীবন</h2>
+        <p data-i18n="feat_desc">নিজের মতো করে গল্প বানাও: চাকরি করো, ব্যবসা গড়ো, বাড়ি কেনো, ফ্যাকশনে যোগ দাও — প্রতিটা সিস্টেমই কাস্টম স্ক্রিপ্টে তৈরি।</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 2h3v3h-3V2ZM6 2h3v3H6V2ZM2 22h20V8l-2-3H4L2 8v14Zm2-2v-9.17l1.13.9a3 3 0 0 0 3.74 0l1.13-.9 1.13.9a3 3 0 0 0 3.74 0l1.13-.9 1.13.9a3 3 0 0 0 3.74 0L20 10.83V20H4Z"/></svg></div>
+          <h3 data-i18n="f1t">পিসি ও মোবাইল সাপোর্ট</h3>
+          <p data-i18n="f1d">সাধারণ অ্যান্ড্রয়েড ফোন হোক বা কম্পিউটার — দুই জায়গা থেকেই ল্যাগ ছাড়া একই সার্ভারে, একই শহরে খেলতে পারবে।</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4Zm-1.5 15.59-4-4L8 11.09l2.5 2.5 5.5-5.5 1.41 1.42-6.91 7.08Z"/></svg></div>
+          <h3 data-i18n="f2t">পুলিশ ও কাস্টম ফ্যাকশন</h3>
+          <p data-i18n="f2d">আইনশৃঙ্খলা রক্ষা করো পুলিশ হয়ে, অথবা নিজের ফ্যাকশন গড়ে শহরে প্রভাব বিস্তার করো — প্রতিটা ফ্যাকশনের নিজস্ব সিস্টেম আছে।</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-2.6.61-4.21 2.26-4.21 4.39 0 2.68 1.9 3.93 4.71 4.6 2.73.65 3.5 1.31 3.5 2.34 0 1.28-1.15 2.05-2.9 2.05-2.06 0-2.87-.97-2.94-2.34h-2.25c.09 2.06 1.39 3.68 3.75 4.24V21h3v-2.16c2.83-.62 4.5-2.37 4.5-4.69 0-2.88-2.06-4.06-4.7-4.65Zm.2-2.15Zm-.2 8.5Z"/></svg></div>
+          <h3 data-i18n="f3t">বাস্তবসম্মত ইকোনমি</h3>
+          <p data-i18n="f3d">চাকরি করে আয়, ব্যাংকে সঞ্চয়, ব্যবসায় বিনিয়োগ — শহরের অর্থনীতি চলে আসল জীবনের মতোই হিসাব করে।</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3Z"/></svg></div>
+          <h3 data-i18n="f4t">রিয়েল এস্টেট</h3>
+          <p data-i18n="f4d">নিজের বাড়ি কেনো, সাজাও, ভাড়া দাও। শহরের প্রতিটা এলাকায় প্রপার্টি কেনাবেচার পুরো সিস্টেম রয়েছে।</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6h-4V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2Zm-10-2h4v2h-4V4Zm10 15H4v-8h16v8Z"/></svg></div>
+          <h3 data-i18n="f5t">বৈচিত্র্যময় জব সিস্টেম</h3>
+          <p data-i18n="f5d">ড্রাইভার, মেকানিক, ডেলিভারি, মেডিক — পছন্দের পেশা বেছে নিয়ে প্রতিদিন নতুন মিশন আর আয়ের সুযোগ।</p>
+        </article>
+        <article class="feat">
+          <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5h-2V3H7v2H5a2 2 0 0 0-2 2v1a5 5 0 0 0 5 5 5 5 0 0 0 3 1.58V17H8a2 2 0 0 0 0 4h8a2 2 0 0 0 0-4h-3v-2.42A5 5 0 0 0 16 13a5 5 0 0 0 5-5V7a2 2 0 0 0-2-2ZM5 8V7h2v3.82A3 3 0 0 1 5 8Zm14 0a3 3 0 0 1-2 2.82V7h2v1Z"/></svg></div>
+          <h3 data-i18n="f6t">ইভেন্ট ও টুর্নামেন্ট</h3>
+          <p data-i18n="f6d">নিয়মিত রেস, টুর্নামেন্ট আর কমিউনিটি ইভেন্ট — আর ২৪/৭ সক্রিয় সাপোর্ট টিম যেকোনো সমস্যায় ডিসকর্ডে পাশে আছে।</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CITY LIFE ================= -->
+  <section class="block" id="life">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag" data-i18n="life_tag">শহরের জীবন</span>
+        <h2 data-i18n="life_title">Los Santos-এ তোমার দিনটা যেমন কাটবে</h2>
+        <p data-i18n="life_desc">ডিউটি, কাজ আর রাতের আড্ডা — প্রতিটা মুহূর্তই অন্য প্লেয়ারদের সাথে লাইভ রোলপ্লে।</p>
+      </div>
+      <div class="show-grid">
+        <figure class="show">
+          <img src="assets/show-1.webp" alt="সন্ধ্যার Los Santos-এ প্যাট্রোল কারের পাশে দাঁড়িয়ে থাকা পুলিশ অফিসারের ইলাস্ট্রেশন" loading="lazy" data-i18n-alt="s1alt" />
+          <figcaption>
+            <span class="tagchip" data-i18n="s1tag">ফ্যাকশন</span>
+            <h3 data-i18n="s1t">আইনের পক্ষে দাঁড়াও</h3>
+            <p data-i18n="s1d">পুলিশ ফ্যাকশনে যোগ দিয়ে প্যাট্রোল, চেজ আর শহরের নিরাপত্তা — প্রতিটা শিফটেই নতুন গল্প।</p>
+          </figcaption>
+        </figure>
+        <figure class="show">
+          <img src="assets/show-2.webp" alt="গ্যারেজে গাড়ি মেরামতরত মেকানিক ও শহরের দৈনন্দিন জীবনের ইলাস্ট্রেশন" loading="lazy" data-i18n-alt="s2alt" />
+          <figcaption>
+            <span class="tagchip" data-i18n="s2tag">জব ও ব্যবসা</span>
+            <h3 data-i18n="s2t">কাজ করে নিজের পায়ে দাঁড়াও</h3>
+            <p data-i18n="s2d">মেকানিকের গ্যারেজ থেকে ডেলিভারি রুট — সৎ পথে আয় করে গাড়ি, বাড়ি আর ব্যবসার মালিক হও।</p>
+          </figcaption>
+        </figure>
+        <figure class="show">
+          <img src="assets/show-3.webp" alt="রাতে নিয়ন আলোর রাস্তায় টিউনড গাড়ির কার মিটের ইলাস্ট্রেশন" loading="lazy" data-i18n-alt="s3alt" />
+          <figcaption>
+            <span class="tagchip" data-i18n="s3tag">ইভেন্ট</span>
+            <h3 data-i18n="s3t">রাতের শহর, কার মিট আর আড্ডা</h3>
+            <p data-i18n="s3d">টিউনড গাড়ির মিট, রেস আর বন্ধুদের আড্ডা — সার্ভারের রাতগুলো কখনোই ফাঁকা যায় না।</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STAFF TEAM ================= -->
+  <section class="block" id="staff">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="sec-tag" data-i18n="staff_tag">আমাদের টিম</span>
+        <h2 data-i18n="staff_title">Empire-এর স্টাফ টিম</h2>
+        <p data-i18n="staff_desc">সার্ভার চালানো, প্লেয়ারদের সাহায্য আর শহরের শৃঙ্খলা — এই টিমটাই দিনরাত Empire-কে সচল রাখে।</p>
+      </div>
+
+      <div class="staff-tier-label" data-i18n="staff_tier_lead">নেতৃত্ব</div>
+      <div class="staff-lead">
+        <article class="staff-card is-lead" style="--sc:#eab308">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1492613676467748978/0c738b6ac67947d54bcf86c0163a2d29.png?size=256" alt="MD Mamun Ahmed Akib-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Developer + Owner</span>
+          <h3>MD Mamun Ahmed Akib</h3>
+          <p class="staff-desc" data-i18n="desc_owner_dev">সার্ভারের ডেভেলপার ও ওনার — গেমমোড ডেভেলপমেন্ট, আপডেট আর পুরো প্রজেক্টের নেতৃত্বে।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@mamun08207</span></span>
+        </article>
+        <article class="staff-card is-lead" style="--sc:#f97316">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/530712783172403220/5c7bb9c70226ea8b62603aabc66283e8.png?size=256" alt="Mr_Nemesis-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Founder</span>
+          <h3>Mr_Nemesis</h3>
+          <p class="staff-desc" data-i18n="desc_founder">Empire Roleplay-এর ফাউন্ডার — সার্ভারের ভিশন আর দীর্ঘমেয়াদি দিকনির্দেশনার দায়িত্বে।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@nemesis390</span></span>
+        </article>
+      </div>
+
+      <div class="staff-tier-label" data-i18n="staff_tier_faction">ফ্যাকশন ম্যানেজমেন্ট</div>
+      <div class="staff-lead">
+        <article class="staff-card" style="--sc:#f472b6">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/986619533043322940/e6dfedb3be8e0f46aeee5cf1b8489fc6.png?size=256" alt="TNB-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Faction Management</span>
+          <h3>TNB</h3>
+          <p class="staff-desc" data-i18n="desc_faction">ফ্যাকশনগুলোর কার্যক্রম, নিয়োগ আর শৃঙ্খলার তদারকি করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@thenoobboytnb</span></span>
+        </article>
+        <article class="staff-card" style="--sc:#f472b6">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1018066022021988372/7c2a3e0ff4698b75638cf6b0acb8feac.png?size=256" alt="James Bradford-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Server Co-Owner + Faction Management</span>
+          <h3>James Bradford</h3>
+          <p class="staff-desc" data-i18n="desc_coowner_faction">সার্ভারের কো-ওনার — সার্ভার পরিচালনায় সহ-নেতৃত্বের পাশাপাশি ফ্যাকশন ম্যানেজমেন্টের দায়িত্বে, ফ্যাকশনগুলোর কার্যক্রম, নিয়োগ আর শৃঙ্খলা তদারকি করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@james_bradford001</span></span>
+        </article>
+      </div>
+
+      <div class="staff-tier-label" data-i18n="staff_tier_gang">গ্যাং ম্যানেজমেন্ট</div>
+      <div class="staff-lead">
+        <article class="staff-card" style="--sc:#ef4444">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/608643544680366100/3f2973f2c1b52d6b5e6cfabbd9d0f6b5.png?size=256" alt="Monu_Mia-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Gang Management</span>
+          <h3>Monu_Mia</h3>
+          <p class="staff-desc" data-i18n="desc_gang">গ্যাং ম্যানেজমেন্টের দায়িত্বে — সার্ভারের সব গ্যাংয়ের কার্যক্রম, নিয়োগ আর শৃঙ্খলা থেকে শুরু করে গ্যাং সংক্রান্ত সবকিছুই তিনি দেখভাল করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@wo0ow</span></span>
+        </article>
+        <article class="staff-card" style="--sc:#ef4444">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1149379058401038467/0c13e3280fc85ca4dfc44fc98b646f1b.png?size=256" alt="Tanvir Ahmed-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Assistant Gang Management</span>
+          <h3>Tanvir Ahmed</h3>
+          <p class="staff-desc" data-i18n="desc_gang_asst">গ্যাং ম্যানেজমেন্টের সহকারী — গ্যাং সংক্রান্ত সব কাজে গ্যাং ম্যানেজমেন্টকে সহায়তা করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@tanvir.ahmed._.</span></span>
+        </article>
+      </div>
+
+      <div class="staff-tier-label" data-i18n="staff_tier_admin">অ্যাডমিনিস্ট্রেটর</div>
+      <div style="max-width:380px;margin:0 auto 18px">
+        <article class="staff-card" style="--sc:#60a5fa">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/714511801102106655/8a265d009a72065e414a1a6c1b83646a.png?size=256" alt="SHADOW KING-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Administrator</span>
+          <h3>SHADOW KING</h3>
+          <p class="staff-desc" data-i18n="desc_admin">ইন-গেম নিয়ম দেখভাল, প্লেয়ার রিপোর্ট যাচাই আর শৃঙ্খলা রক্ষার দায়িত্বে।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@zehan.rabbi</span></span>
+        </article>
+      </div>
+
+      <div class="staff-tier-label" data-i18n="staff_tier_mod">মডারেটর</div>
+      <div class="staff-grid">
+        <article class="staff-card" style="--sc:#34d399">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1358568573517168701/97f306b66d8807f1d94c98bbf7997769.png?size=256" alt="MD SHAHIN-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Moderator</span>
+          <h3>MD SHAHIN</h3>
+          <p class="staff-desc" data-i18n="desc_mod">চ্যাট ও ডিসকর্ড মডারেশন, নিয়ম দেখভাল আর নতুন প্লেয়ারদের গাইড করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@mdshahin0509</span></span>
+        </article>
+        <article class="staff-card" style="--sc:#34d399">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1389283954552733777/395173d0b61a2d86f00fec0fb3cb203b.png?size=256" alt="Valid Ash-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Moderator</span>
+          <h3>Valid Ash</h3>
+          <p class="staff-desc" data-i18n="desc_mod">চ্যাট ও ডিসকর্ড মডারেশন, নিয়ম দেখভাল আর নতুন প্লেয়ারদের গাইড করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@ashth3og</span></span>
+        </article>
+        <article class="staff-card" style="--sc:#34d399">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1497454085740171264/e8eb502779d0236ac460ab850c6762ce.png?size=256" alt="Sadik Bellic-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Moderator</span>
+          <h3>Sadik Bellic</h3>
+          <p class="staff-desc" data-i18n="desc_mod">চ্যাট ও ডিসকর্ড মডারেশন, নিয়ম দেখভাল আর নতুন প্লেয়ারদের গাইড করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@sadikbellic</span></span>
+        </article>
+      </div>
+
+      <div class="staff-tier-label" data-i18n="staff_tier_support">সাপোর্ট</div>
+      <div class="staff-lead">
+        <article class="staff-card" style="--sc:#22c55e">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1390871079182139423/3ce795178f7bb72e7745c12955e6bab8.png?size=256" alt="Sergio.jr-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Support · Trial Staff</span>
+          <h3>Sergio.jr</h3>
+          <p class="staff-desc" data-i18n="desc_support_trial">সাপোর্ট টিমের সদস্য ও ট্রায়াল স্টাফ — টিকিট আর প্লেয়ারদের প্রশ্নে সাহায্য করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@sergiojr67</span></span>
+        </article>
+        <article class="staff-card" style="--sc:#22c55e">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1520884980811694159/ac2f0d1b3c24c3137f9de446ee87557e.png?size=256" alt="Ghost-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Support</span>
+          <h3>Ghost</h3>
+          <p class="staff-desc" data-i18n="desc_support">টিকিট, প্রশ্ন আর সমস্যায় প্রথম সাড়া — ডিসকর্ডে প্লেয়ারদের সাহায্য করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@gghost10p</span></span>
+        </article>
+      </div>
+
+      <div class="staff-tier-label" data-i18n="staff_tier_team">টিম ERP</div>
+      <div class="staff-lead">
+        <article class="staff-card" style="--sc:#38bdf8">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/317012104387493899/559285d10ed8a90e9f4f1f051ec8c260.png?size=256" alt="Khalid Abdullah-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Team ERP</span>
+          <h3>Khalid Abdullah</h3>
+          <p class="staff-desc" data-i18n="desc_team">Team ERP-এর সদস্য — কমিউনিটি কার্যক্রম আর সার্ভারের নানা কাজে টিমকে সহায়তা করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@_khalidabdullah_</span></span>
+        </article>
+        <article class="staff-card" style="--sc:#38bdf8">
+          <div class="staff-avatar"><img src="https://cdn.discordapp.com/avatars/1184809640966504449/d551c75d184dc68b07a938a2da21253a.png?size=256" alt="NH RANA-এর ডিসকর্ড প্রোফাইল ছবি" loading="lazy" /></div>
+          <span class="role-badge">Team ERP</span>
+          <h3>NH RANA</h3>
+          <p class="staff-desc" data-i18n="desc_team">Team ERP-এর সদস্য — কমিউনিটি কার্যক্রম আর সার্ভারের নানা কাজে টিমকে সহায়তা করেন।</p>
+          <span class="staff-discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg><span>@mrnhr71</span></span>
+        </article>
+      </div>
+
+      <div class="staff-cta">
+        <h3 data-i18n="staff_cta_t">স্টাফ টিমে যোগ দিতে চাও?</h3>
+        <p data-i18n="staff_cta_d">নিয়োগ আর আবেদনের সব তথ্য আমাদের ডিসকর্ড সার্ভারে পাওয়া যায়। সক্রিয়, দায়িত্বশীল প্লেয়ারদেরই টিমে নেওয়া হয়।</p>
+        <a class="btn btn-discord" href="https://discord.gg/BrJYJrKnMu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg>
+          <span data-i18n="staff_cta_btn">ডিসকর্ডে আবেদন করো</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW TO JOIN ================= -->
+  <section class="block" id="join">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="sec-tag" data-i18n="join_tag">জয়েন গাইড</span>
+        <h2 data-i18n="join_title">তিন ধাপেই শহরে ঢুকে পড়ো</h2>
+        <p data-i18n="join_desc">তোমার প্ল্যাটফর্ম বেছে নাও — পিসি নাকি অ্যান্ড্রয়েড — তারপর ধাপগুলো অনুসরণ করো।</p>
+      </div>
+      <div class="join-box">
+        <div class="tabs" role="tablist" aria-label="প্ল্যাটফর্ম বেছে নাও" data-i18n-aria="tabs_aria">
+          <button class="tab" role="tab" id="tab-pc" aria-selected="true" aria-controls="panel-pc" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 2H3a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h7v2H8v2h8v-2h-2v-2h7a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Zm0 14H3V4h18v12Z"/></svg>
+            <span data-i18n="tab_pc">পিসি (PC)</span>
+          </button>
+          <button class="tab" role="tab" id="tab-mobile" aria-selected="false" aria-controls="panel-mobile" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2Zm0 18H7V5h10v14Z"/></svg>
+            <span data-i18n="tab_android">অ্যান্ড্রয়েড</span>
+          </button>
+        </div>
+
+        <div id="panel-pc" role="tabpanel" aria-labelledby="tab-pc">
+          <ol class="steps">
+            <li>
+              <span class="n">1</span>
+              <div>
+                <h3 data-i18n="pc1t">GTA San Andreas ইন্সটল করো</h3>
+                <p data-i18n="pc1d">পিসিতে GTA San Andreas গেমটা ইন্সটল করা থাকতে হবে — এটাই সার্ভারের মূল গেম।</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">2</span>
+              <div>
+                <h3 data-i18n="pc2t">open.mp / SA-MP লঞ্চার নাও</h3>
+                <p data-i18n="pc2d">open.mp অথবা SA-MP ক্লায়েন্ট ইন্সটল করে লঞ্চারটা খোলো।</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">3</span>
+              <div>
+                <h3 data-i18n="pc3t">সার্ভার আইপি যোগ করে কানেক্ট</h3>
+                <p data-i18n-html="pc3d">লঞ্চারে <code>15.235.128.112:7033</code> আইপিটা যোগ করে নিজের ক্যারেক্টারের নাম দিয়ে কানেক্ট চাপো — ব্যস, তুমি শহরে!</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile" hidden>
+          <ol class="steps">
+            <li>
+              <span class="n">1</span>
+              <div>
+                <h3 data-i18n="m1t">ডিসকর্ডে জয়েন করো</h3>
+                <p data-i18n="m1d">মোবাইল ক্লায়েন্টের সর্বশেষ ডাউনলোড লিংক ও সেটআপ গাইড আমাদের ডিসকর্ড সার্ভারেই পেয়ে যাবে।</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">2</span>
+              <div>
+                <h3 data-i18n="m2t">মোবাইল ক্লায়েন্ট ইন্সটল করো</h3>
+                <p data-i18n="m2d">অ্যান্ড্রয়েড ফোনে SA-MP মোবাইল ক্লায়েন্ট ইন্সটল করে গেমের ফাইলগুলো সেটআপ করো।</p>
+              </div>
+            </li>
+            <li>
+              <span class="n">3</span>
+              <div>
+                <h3 data-i18n="m3t">আইপি দিয়ে সরাসরি ঢুকে পড়ো</h3>
+                <p data-i18n-html="m3d">ক্লায়েন্টে <code>15.235.128.112:7033</code> আইপি বসিয়ে কানেক্ট করলেই পিসি প্লেয়ারদের সাথেই একই শহরে খেলতে পারবে।</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="join-cta">
+          <button class="btn btn-play" type="button" data-copy-ip>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+            <span data-i18n="join_copy">আইপি কপি করো</span>
+          </button>
+          <a class="btn btn-discord" href="https://discord.gg/BrJYJrKnMu" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg>
+            <span data-i18n="join_help">সাহায্য লাগলে ডিসকর্ডে এসো</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head center">
+        <span class="sec-tag" data-i18n="faq_tag">সাধারণ জিজ্ঞাসা</span>
+        <h2 data-i18n="faq_title">শুরুর আগে জেনে নাও</h2>
+      </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary><span data-i18n="q1">কোন কোন প্ল্যাটফর্মে খেলা যাবে?</span><span class="arr" aria-hidden="true">+</span></summary>
+          <div class="a"><p data-i18n="a1">পিসি (Windows) এবং অ্যান্ড্রয়েড মোবাইল — দুই প্ল্যাটফর্মের প্লেয়াররাই একই সার্ভারে একসাথে খেলে। আইপি দুই জায়গাতেই একই: 15.235.128.112:7033।</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="q2">সার্ভারে কানেক্ট করবো কীভাবে?</span><span class="arr" aria-hidden="true">+</span></summary>
+          <div class="a"><p data-i18n-html="a2">SA-MP বা open.mp লঞ্চারে সার্ভার আইপি <b>15.235.128.112:7033</b> যোগ করে কানেক্ট করলেই হবে। পিসিতে থাকলে এই পেজের “সরাসরি কানেক্ট” বাটনটাও ব্যবহার করতে পারো। ধাপে ধাপে গাইড উপরের “জয়েন গাইড” অংশে দেওয়া আছে।</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="q3">আমি একদম নতুন — রোলপ্লে আগে খেলিনি, পারবো তো?</span><span class="arr" aria-hidden="true">+</span></summary>
+          <div class="a"><p data-i18n="a3">অবশ্যই। একটা চরিত্র বানিয়ে তার জীবনটাই অভিনয় করে খেলাই রোলপ্লে। নতুনদের জন্য ডিসকর্ডে গাইড আর সাপোর্ট টিম আছে — যেকোনো জায়গায় আটকে গেলে সাহায্য পেয়ে যাবে।</p></div>
+        </details>
+        <details class="faq-item">
+          <summary><span data-i18n="q4">সমস্যা হলে বা প্রশ্ন থাকলে কোথায় যাবো?</span><span class="arr" aria-hidden="true">+</span></summary>
+          <div class="a"><p data-i18n-html="a4">আমাদের <a href="https://discord.gg/BrJYJrKnMu" target="_blank" rel="noopener" style="color:var(--brand-soft);font-weight:700">ডিসকর্ড সার্ভারে</a> — সাপোর্ট টিম ২৪/৭ সক্রিয়। আপডেট, ইভেন্টের ঘোষণা আর মোবাইল ক্লায়েন্টের লিংকও ওখানেই পাওয়া যায়।</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <div class="wrap">
+    <div class="final">
+      <img src="logo.png" alt="" />
+      <h2 data-i18n="final_title">শহর তোমার জন্য অপেক্ষা করছে</h2>
+      <p data-i18n="final_desc">আইপি কপি করো, ক্যারেক্টার বানাও, আর আজই Empire Roleplay-এ তোমার গল্প শুরু করো।</p>
+      <div class="cta-row">
+        <button class="btn btn-play" type="button" data-copy-ip>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"/></svg>
+          <span class="en">15.235.128.112:7033</span> <span data-i18n="final_copy">কপি করো</span>
+        </button>
+        <a class="btn btn-discord" href="https://discord.gg/BrJYJrKnMu" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.51 13.8 13.8 0 0 0-.64 1.28 18.3 18.3 0 0 0-5.5 0 13.8 13.8 0 0 0-.64-1.28c-1.71.29-3.37.8-4.93 1.51A20.3 20.3 0 0 0 .1 18.06a19.9 19.9 0 0 0 6.07 3.03c.49-.66.93-1.37 1.3-2.1a12.9 12.9 0 0 1-2.05-.98c.17-.12.34-.25.5-.38a14.2 14.2 0 0 0 12.16 0c.16.13.33.26.5.38-.65.38-1.34.71-2.05.98.37.73.81 1.44 1.3 2.1a19.8 19.8 0 0 0 6.07-3.03 20.2 20.2 0 0 0-2.58-13.69ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42s.95-2.42 2.16-2.42 2.18 1.09 2.16 2.42c0 1.34-.95 2.42-2.16 2.42Zm7.96 0c-1.18 0-2.15-1.08-2.15-2.42s.95-2.42 2.15-2.42 2.19 1.09 2.17 2.42c0 1.34-.94 2.42-2.17 2.42Z"/></svg>
+          <span data-i18n="hero_discord">ডিসকর্ডে জয়েন করো</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span data-i18n="footer_text">© 2026 Empire Roleplay · open.mp দিয়ে হোস্ট করা</span>
+    <div class="foot-links">
+      <a href="#features" data-i18n="nav_features">ফিচার</a>
+      <a href="#staff" data-i18n="nav_staff">স্টাফ টিম</a>
+      <a href="#join" data-i18n="footer_join">জয়েন গাইড</a>
+      <a href="https://discord.gg/BrJYJrKnMu" target="_blank" rel="noopener" data-i18n="nav_discord">ডিসকর্ড</a>
+      <a href="https://github.com/mdmamun116600-bot/EMPIRE-ROLEPLAY-wweb" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite" data-i18n="toast">আইপি কপি হয়েছে! লঞ্চারে পেস্ট করে কানেক্ট করো।</div>
+
+<script>
+  (function () {
+    var I18N = {
+      bn: {
+        _title: "Empire Roleplay — GTA SA-MP / open.mp সার্ভার [PC ও মোবাইল]",
+        _desc: "Empire Roleplay — বাংলাদেশের GTA San Andreas Multiplayer (open.mp) রোলপ্লে সার্ভার। পিসি ও অ্যান্ড্রয়েড মোবাইলে খেলুন। সার্ভার আইপি: 15.235.128.112:7033",
+        brand_aria: "Empire Roleplay — হোম", nav_aria: "প্রধান মেনু", stats_aria: "সার্ভারের তথ্য", tabs_aria: "প্ল্যাটফর্ম বেছে নাও",
+        nav_features: "ফিচার", nav_life: "শহরের জীবন", nav_staff: "স্টাফ টিম", nav_join: "কীভাবে জয়েন করবে", nav_faq: "জিজ্ঞাসা", nav_discord: "ডিসকর্ড",
+        staff_tag: "আমাদের টিম", staff_title: "Empire-এর স্টাফ টিম", staff_desc: "সার্ভার চালানো, প্লেয়ারদের সাহায্য আর শহরের শৃঙ্খলা — এই টিমটাই দিনরাত Empire-কে সচল রাখে।",
+        staff_tier_lead: "নেতৃত্ব", staff_tier_faction: "ফ্যাকশন ম্যানেজমেন্ট", staff_tier_gang: "গ্যাং ম্যানেজমেন্ট", staff_tier_admin: "অ্যাডমিনিস্ট্রেটর", staff_tier_mgmt: "ম্যানেজমেন্ট ও অ্যাডমিন", staff_tier_mod: "মডারেটর", staff_tier_support: "সাপোর্ট", staff_tier_team: "টিম ERP",
+        desc_owner_dev: "সার্ভারের ডেভেলপার ও ওনার — গেমমোড ডেভেলপমেন্ট, আপডেট আর পুরো প্রজেক্টের নেতৃত্বে।",
+        desc_founder: "Empire Roleplay-এর ফাউন্ডার — সার্ভারের ভিশন আর দীর্ঘমেয়াদি দিকনির্দেশনার দায়িত্বে।",
+        desc_faction: "ফ্যাকশনগুলোর কার্যক্রম, নিয়োগ আর শৃঙ্খলার তদারকি করেন।",
+        desc_coowner_faction: "সার্ভারের কো-ওনার — সার্ভার পরিচালনায় সহ-নেতৃত্বের পাশাপাশি ফ্যাকশন ম্যানেজমেন্টের দায়িত্বে, ফ্যাকশনগুলোর কার্যক্রম, নিয়োগ আর শৃঙ্খলা তদারকি করেন।",
+        desc_gang: "গ্যাং ম্যানেজমেন্টের দায়িত্বে — সার্ভারের সব গ্যাংয়ের কার্যক্রম, নিয়োগ আর শৃঙ্খলা থেকে শুরু করে গ্যাং সংক্রান্ত সবকিছুই তিনি দেখভাল করেন।",
+        desc_gang_asst: "গ্যাং ম্যানেজমেন্টের সহকারী — গ্যাং সংক্রান্ত সব কাজে গ্যাং ম্যানেজমেন্টকে সহায়তা করেন।",
+        desc_mgmt: "সার্ভারের দৈনন্দিন পরিচালনা, টিম সমন্বয় আর কমিউনিটির সিদ্ধান্তে কাজ করেন।",
+        desc_admin: "ইন-গেম নিয়ম দেখভাল, প্লেয়ার রিপোর্ট যাচাই আর শৃঙ্খলা রক্ষার দায়িত্বে।",
+        desc_mod: "চ্যাট ও ডিসকর্ড মডারেশন, নিয়ম দেখভাল আর নতুন প্লেয়ারদের গাইড করেন।",
+        desc_support: "টিকিট, প্রশ্ন আর সমস্যায় প্রথম সাড়া — ডিসকর্ডে প্লেয়ারদের সাহায্য করেন।",
+        desc_support_trial: "সাপোর্ট টিমের সদস্য ও ট্রায়াল স্টাফ — টিকিট আর প্লেয়ারদের প্রশ্নে সাহায্য করেন।",
+        desc_team: "Team ERP-এর সদস্য — কমিউনিটি কার্যক্রম আর সার্ভারের নানা কাজে টিমকে সহায়তা করেন।",
+        staff_cta_t: "স্টাফ টিমে যোগ দিতে চাও?", staff_cta_d: "নিয়োগ আর আবেদনের সব তথ্য আমাদের ডিসকর্ড সার্ভারে পাওয়া যায়। সক্রিয়, দায়িত্বশীল প্লেয়ারদেরই টিমে নেওয়া হয়।", staff_cta_btn: "ডিসকর্ডে আবেদন করো",
+        hero_badge: "SA-MP & open.mp রোলপ্লে সার্ভার",
+        hero_sub: "বাংলাদেশের অন্যতম শীর্ষস্থানীয় <b>GTA San Andreas Multiplayer</b> সার্ভার। পিসি ও অ্যান্ড্রয়েড মোবাইল — দুই প্ল্যাটফর্ম থেকেই যুক্ত হয়ে নাও বাস্তবসম্মত রোলপ্লের অভিজ্ঞতা।",
+        hero_discord: "ডিসকর্ডে জয়েন করো", hero_connect: "সরাসরি কানেক্ট", hero_how: "কীভাবে খেলবে?",
+        ip_label: "সার্ভার আইপি · পোর্ট 7033", ip_copy: "কপি আইপি",
+        ip_hint: "আইপি কপি করে SA-MP / open.mp লঞ্চারে পেস্ট করলেই সার্ভারে ঢুকে যাবে।",
+        stat1: "দুই প্ল্যাটফর্মেই খেলা যায়", stat2: "আধুনিক ও স্থিতিশীল ইঞ্জিন", stat3: "সার্ভার পোর্ট", stat4v: "২৪<em>/</em>৭", stat4: "সাপোর্ট টিম ডিসকর্ডে",
+        banner_alt: "Empire Roleplay ব্যানার — Los Santos শহরের পটভূমিতে সার্ভারের লোগো, স্পোর্টস কার ও হেলিকপ্টার", logo_alt: "Empire Roleplay অফিসিয়াল লোগো",
+        feat_tag: "কেন Empire?", feat_title: "শুধু গেম না — একটা পুরো শহর, তোমার চরিত্রের জীবন",
+        feat_desc: "নিজের মতো করে গল্প বানাও: চাকরি করো, ব্যবসা গড়ো, বাড়ি কেনো, ফ্যাকশনে যোগ দাও — প্রতিটা সিস্টেমই কাস্টম স্ক্রিপ্টে তৈরি।",
+        f1t: "পিসি ও মোবাইল সাপোর্ট", f1d: "সাধারণ অ্যান্ড্রয়েড ফোন হোক বা কম্পিউটার — দুই জায়গা থেকেই ল্যাগ ছাড়া একই সার্ভারে, একই শহরে খেলতে পারবে।",
+        f2t: "পুলিশ ও কাস্টম ফ্যাকশন", f2d: "আইনশৃঙ্খলা রক্ষা করো পুলিশ হয়ে, অথবা নিজের ফ্যাকশন গড়ে শহরে প্রভাব বিস্তার করো — প্রতিটা ফ্যাকশনের নিজস্ব সিস্টেম আছে।",
+        f3t: "বাস্তবসম্মত ইকোনমি", f3d: "চাকরি করে আয়, ব্যাংকে সঞ্চয়, ব্যবসায় বিনিয়োগ — শহরের অর্থনীতি চলে আসল জীবনের মতোই হিসাব করে।",
+        f4t: "রিয়েল এস্টেট", f4d: "নিজের বাড়ি কেনো, সাজাও, ভাড়া দাও। শহরের প্রতিটা এলাকায় প্রপার্টি কেনাবেচার পুরো সিস্টেম রয়েছে।",
+        f5t: "বৈচিত্র্যময় জব সিস্টেম", f5d: "ড্রাইভার, মেকানিক, ডেলিভারি, মেডিক — পছন্দের পেশা বেছে নিয়ে প্রতিদিন নতুন মিশন আর আয়ের সুযোগ।",
+        f6t: "ইভেন্ট ও টুর্নামেন্ট", f6d: "নিয়মিত রেস, টুর্নামেন্ট আর কমিউনিটি ইভেন্ট — আর ২৪/৭ সক্রিয় সাপোর্ট টিম যেকোনো সমস্যায় ডিসকর্ডে পাশে আছে।",
+        life_tag: "শহরের জীবন", life_title: "Los Santos-এ তোমার দিনটা যেমন কাটবে",
+        life_desc: "ডিউটি, কাজ আর রাতের আড্ডা — প্রতিটা মুহূর্তই অন্য প্লেয়ারদের সাথে লাইভ রোলপ্লে।",
+        s1tag: "ফ্যাকশন", s1t: "আইনের পক্ষে দাঁড়াও", s1d: "পুলিশ ফ্যাকশনে যোগ দিয়ে প্যাট্রোল, চেজ আর শহরের নিরাপত্তা — প্রতিটা শিফটেই নতুন গল্প।",
+        s1alt: "সন্ধ্যার Los Santos-এ প্যাট্রোল কারের পাশে দাঁড়িয়ে থাকা পুলিশ অফিসারের ইলাস্ট্রেশন",
+        s2tag: "জব ও ব্যবসা", s2t: "কাজ করে নিজের পায়ে দাঁড়াও", s2d: "মেকানিকের গ্যারেজ থেকে ডেলিভারি রুট — সৎ পথে আয় করে গাড়ি, বাড়ি আর ব্যবসার মালিক হও।",
+        s2alt: "গ্যারেজে গাড়ি মেরামতরত মেকানিক ও শহরের দৈনন্দিন জীবনের ইলাস্ট্রেশন",
+        s3tag: "ইভেন্ট", s3t: "রাতের শহর, কার মিট আর আড্ডা", s3d: "টিউনড গাড়ির মিট, রেস আর বন্ধুদের আড্ডা — সার্ভারের রাতগুলো কখনোই ফাঁকা যায় না।",
+        s3alt: "রাতে নিয়ন আলোর রাস্তায় টিউনড গাড়ির কার মিটের ইলাস্ট্রেশন",
+        join_tag: "জয়েন গাইড", join_title: "তিন ধাপেই শহরে ঢুকে পড়ো",
+        join_desc: "তোমার প্ল্যাটফর্ম বেছে নাও — পিসি নাকি অ্যান্ড্রয়েড — তারপর ধাপগুলো অনুসরণ করো।",
+        tab_pc: "পিসি (PC)", tab_android: "অ্যান্ড্রয়েড",
+        pc1t: "GTA San Andreas ইন্সটল করো", pc1d: "পিসিতে GTA San Andreas গেমটা ইন্সটল করা থাকতে হবে — এটাই সার্ভারের মূল গেম।",
+        pc2t: "open.mp / SA-MP লঞ্চার নাও", pc2d: "open.mp অথবা SA-MP ক্লায়েন্ট ইন্সটল করে লঞ্চারটা খোলো।",
+        pc3t: "সার্ভার আইপি যোগ করে কানেক্ট", pc3d: "লঞ্চারে <code>15.235.128.112:7033</code> আইপিটা যোগ করে নিজের ক্যারেক্টারের নাম দিয়ে কানেক্ট চাপো — ব্যস, তুমি শহরে!",
+        m1t: "ডিসকর্ডে জয়েন করো", m1d: "মোবাইল ক্লায়েন্টের সর্বশেষ ডাউনলোড লিংক ও সেটআপ গাইড আমাদের ডিসকর্ড সার্ভারেই পেয়ে যাবে।",
+        m2t: "মোবাইল ক্লায়েন্ট ইন্সটল করো", m2d: "অ্যান্ড্রয়েড ফোনে SA-MP মোবাইল ক্লায়েন্ট ইন্সটল করে গেমের ফাইলগুলো সেটআপ করো।",
+        m3t: "আইপি দিয়ে সরাসরি ঢুকে পড়ো", m3d: "ক্লায়েন্টে <code>15.235.128.112:7033</code> আইপি বসিয়ে কানেক্ট করলেই পিসি প্লেয়ারদের সাথেই একই শহরে খেলতে পারবে।",
+        join_copy: "আইপি কপি করো", join_help: "সাহায্য লাগলে ডিসকর্ডে এসো",
+        faq_tag: "সাধারণ জিজ্ঞাসা", faq_title: "শুরুর আগে জেনে নাও",
+        q1: "কোন কোন প্ল্যাটফর্মে খেলা যাবে?", a1: "পিসি (Windows) এবং অ্যান্ড্রয়েড মোবাইল — দুই প্ল্যাটফর্মের প্লেয়াররাই একই সার্ভারে একসাথে খেলে। আইপি দুই জায়গাতেই একই: 15.235.128.112:7033।",
+        q2: "সার্ভারে কানেক্ট করবো কীভাবে?", a2: "SA-MP বা open.mp লঞ্চারে সার্ভার আইপি <b>15.235.128.112:7033</b> যোগ করে কানেক্ট করলেই হবে। পিসিতে থাকলে এই পেজের “সরাসরি কানেক্ট” বাটনটাও ব্যবহার করতে পারো। ধাপে ধাপে গাইড উপরের “জয়েন গাইড” অংশে দেওয়া আছে।",
+        q3: "আমি একদম নতুন — রোলপ্লে আগে খেলিনি, পারবো তো?", a3: "অবশ্যই। একটা চরিত্র বানিয়ে তার জীবনটাই অভিনয় করে খেলাই রোলপ্লে। নতুনদের জন্য ডিসকর্ডে গাইড আর সাপোর্ট টিম আছে — যেকোনো জায়গায় আটকে গেলে সাহায্য পেয়ে যাবে।",
+        q4: "সমস্যা হলে বা প্রশ্ন থাকলে কোথায় যাবো?", a4: "আমাদের <a href=\"https://discord.gg/BrJYJrKnMu\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--brand-soft);font-weight:700\">ডিসকর্ড সার্ভারে</a> — সাপোর্ট টিম ২৪/৭ সক্রিয়। আপডেট, ইভেন্টের ঘোষণা আর মোবাইল ক্লায়েন্টের লিংকও ওখানেই পাওয়া যায়।",
+        final_title: "শহর তোমার জন্য অপেক্ষা করছে", final_desc: "আইপি কপি করো, ক্যারেক্টার বানাও, আর আজই Empire Roleplay-এ তোমার গল্প শুরু করো।", final_copy: "কপি করো",
+        footer_text: "© 2026 Empire Roleplay · open.mp দিয়ে হোস্ট করা", footer_join: "জয়েন গাইড",
+        toast: "আইপি কপি হয়েছে! লঞ্চারে পেস্ট করে কানেক্ট করো।"
+      },
+      en: {
+        _title: "Empire Roleplay — GTA SA-MP / open.mp Server [PC & Mobile]",
+        _desc: "Empire Roleplay — a Bangladeshi GTA San Andreas Multiplayer (open.mp) roleplay server. Play on PC and Android mobile. Server IP: 15.235.128.112:7033",
+        brand_aria: "Empire Roleplay — Home", nav_aria: "Main menu", stats_aria: "Server info", tabs_aria: "Choose your platform",
+        nav_features: "Features", nav_life: "City Life", nav_staff: "Staff Team", nav_join: "How to Join", nav_faq: "FAQ", nav_discord: "Discord",
+        staff_tag: "Our Team", staff_title: "Empire Staff Team", staff_desc: "Running the server, helping players and keeping the city in order — this is the team that keeps Empire alive day and night.",
+        staff_tier_lead: "Leadership", staff_tier_faction: "Faction Management", staff_tier_gang: "Gang Management", staff_tier_admin: "Administrator", staff_tier_mgmt: "Management & Admin", staff_tier_mod: "Moderators", staff_tier_support: "Support", staff_tier_team: "Team ERP",
+        desc_owner_dev: "The server's developer and owner — leading gamemode development, updates and the whole project.",
+        desc_founder: "Founder of Empire Roleplay — in charge of the server's vision and long-term direction.",
+        desc_faction: "Oversees faction activities, recruitment and discipline.",
+        desc_coowner_faction: "Server Co-Owner — co-leads server operations while also heading Faction Management, overseeing faction activities, recruitment and discipline.",
+        desc_gang: "In charge of Gang Management — looks after everything gang-related, from gang activities and recruitment to discipline across all gangs.",
+        desc_gang_asst: "Assistant Gang Management — supports Gang Management with all gang-related work.",
+        desc_mgmt: "Works on day-to-day server operations, team coordination and community decisions.",
+        desc_admin: "Enforcing in-game rules, reviewing player reports and keeping order.",
+        desc_mod: "Chat and Discord moderation, keeping order and guiding new players.",
+        desc_support: "First response for tickets, questions and problems — helping players on Discord.",
+        desc_support_trial: "Support team member and trial staff — helping with tickets and player questions.",
+        desc_team: "A Team ERP member — supporting the team with community activities and server work.",
+        staff_cta_t: "Want to join the staff team?", staff_cta_d: "All recruitment and application info is on our Discord server. Active, responsible players are the ones who make the team.", staff_cta_btn: "Apply on Discord",
+        hero_badge: "SA-MP & open.mp Roleplay Server",
+        hero_sub: "One of Bangladesh's top <b>GTA San Andreas Multiplayer</b> servers. Join from PC or Android mobile — both platforms, one city, a truly realistic roleplay experience.",
+        hero_discord: "Join our Discord", hero_connect: "Connect Directly", hero_how: "How do I play?",
+        ip_label: "Server IP · Port 7033", ip_copy: "Copy IP",
+        ip_hint: "Copy the IP and paste it into your SA-MP / open.mp launcher to jump straight in.",
+        stat1: "Playable on both platforms", stat2: "Modern, stable engine", stat3: "Server port", stat4v: "24<em>/</em>7", stat4: "Support team on Discord",
+        banner_alt: "Empire Roleplay banner — server logo, sports car and helicopter over the city of Los Santos", logo_alt: "Empire Roleplay official logo",
+        feat_tag: "Why Empire?", feat_title: "Not just a game — a whole city, and your character's life",
+        feat_desc: "Build your own story: work a job, grow a business, buy a house, join a faction — every system is custom-scripted.",
+        f1t: "PC & Mobile Support", f1d: "Whether it's a regular Android phone or a computer — play lag-free on the same server, in the same city, from either one.",
+        f2t: "Police & Custom Factions", f2d: "Uphold the law as a police officer, or build your own faction and grow your influence across the city — every faction has its own system.",
+        f3t: "Realistic Economy", f3d: "Earn from jobs, save in the bank, invest in businesses — the city's economy runs with real-life-style accounting.",
+        f4t: "Real Estate", f4d: "Buy your own house, decorate it, rent it out. There's a full property buying and selling system in every part of the city.",
+        f5t: "Varied Job System", f5d: "Driver, mechanic, delivery, medic — pick your profession and get new missions and income opportunities every day.",
+        f6t: "Events & Tournaments", f6d: "Regular races, tournaments and community events — plus a support team active 24/7 on Discord whenever you need help.",
+        life_tag: "City Life", life_title: "How your day in Los Santos will go",
+        life_desc: "Duty, work and late-night hangouts — every moment is live roleplay with other players.",
+        s1tag: "Faction", s1t: "Stand on the side of the law", s1d: "Join the police faction for patrols, chases and city security — every shift brings a new story.",
+        s1alt: "Illustration of a police officer standing beside a patrol car in Los Santos at dusk",
+        s2tag: "Jobs & Business", s2t: "Stand on your own feet by working", s2d: "From a mechanic's garage to delivery routes — earn honestly and become the owner of cars, houses and businesses.",
+        s2alt: "Illustration of a mechanic repairing a car in a garage and everyday city life",
+        s3tag: "Events", s3t: "The city at night — car meets & hangouts", s3d: "Tuned car meets, races and hanging out with friends — the server's nights are never empty.",
+        s3alt: "Illustration of a tuned car meet on a neon-lit street at night",
+        join_tag: "Join Guide", join_title: "Get into the city in three steps",
+        join_desc: "Pick your platform — PC or Android — then follow the steps.",
+        tab_pc: "PC", tab_android: "Android",
+        pc1t: "Install GTA San Andreas", pc1d: "You need GTA San Andreas installed on your PC — it's the base game for the server.",
+        pc2t: "Get the open.mp / SA-MP launcher", pc2d: "Install the open.mp or SA-MP client and open the launcher.",
+        pc3t: "Add the server IP and connect", pc3d: "Add the IP <code>15.235.128.112:7033</code> in the launcher, enter your character's name and hit connect — that's it, you're in the city!",
+        m1t: "Join our Discord", m1d: "You'll find the latest mobile client download link and setup guide right on our Discord server.",
+        m2t: "Install the mobile client", m2d: "Install the SA-MP mobile client on your Android phone and set up the game files.",
+        m3t: "Jump in directly with the IP", m3d: "Enter the IP <code>15.235.128.112:7033</code> in the client and connect to play in the same city, right alongside PC players.",
+        join_copy: "Copy the IP", join_help: "Need help? Come to Discord",
+        faq_tag: "FAQ", faq_title: "Good to know before you start",
+        q1: "Which platforms can I play on?", a1: "PC (Windows) and Android mobile — players from both platforms play together on the same server. The IP is the same everywhere: 15.235.128.112:7033.",
+        q2: "How do I connect to the server?", a2: "Just add the server IP <b>15.235.128.112:7033</b> in your SA-MP or open.mp launcher and connect. On PC you can also use the “Connect Directly” button on this page. The step-by-step guide is in the “Join Guide” section above.",
+        q3: "I'm completely new — I've never roleplayed before. Can I do it?", a3: "Absolutely. Roleplay is simply creating a character and acting out their life. There are guides and a support team on Discord for newcomers — you'll get help wherever you get stuck.",
+        q4: "Where do I go if I have a problem or a question?", a4: "Our <a href=\"https://discord.gg/BrJYJrKnMu\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--brand-soft);font-weight:700\">Discord server</a> — the support team is active 24/7. Updates, event announcements and the mobile client link are all there too.",
+        final_title: "The city is waiting for you", final_desc: "Copy the IP, create your character, and start your story in Empire Roleplay today.", final_copy: "Copy",
+        footer_text: "© 2026 Empire Roleplay · Hosted with open.mp", footer_join: "Join Guide",
+        toast: "IP copied! Paste it in your launcher and connect."
+      }
+    };
+
+    function setLang(lang) {
+      var dict = I18N[lang] || I18N.bn;
+      document.documentElement.lang = lang;
+      document.title = dict._title;
+      var meta = document.querySelector('meta[name="description"]');
+      if (meta) meta.setAttribute("content", dict._desc);
+      document.querySelectorAll("[data-i18n]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n"); if (dict[k] != null) el.textContent = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n-html"); if (dict[k] != null) el.innerHTML = dict[k];
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n-alt"); if (dict[k] != null) el.setAttribute("alt", dict[k]);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+        var k = el.getAttribute("data-i18n-aria"); if (dict[k] != null) el.setAttribute("aria-label", dict[k]);
+      });
+      document.querySelectorAll("[data-lang-btn]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-lang-btn") === lang ? "true" : "false");
+      });
+    }
+
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setLang(btn.getAttribute("data-lang-btn")); });
+    });
+
+    var IP = "15.235.128.112:7033";
+    var toast = document.getElementById("toast");
+    var toastTimer = null;
+
+    function showToast() {
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 2600);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(); } catch (e) { /* clipboard unavailable */ }
+      document.body.removeChild(ta);
+    }
+
+    function copyIP() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(IP).then(showToast).catch(function () { fallbackCopy(IP); });
+      } else {
+        fallbackCopy(IP);
+      }
+    }
+
+    var copyBtns = document.querySelectorAll("[data-copy-ip]");
+    for (var i = 0; i < copyBtns.length; i++) {
+      copyBtns[i].addEventListener("click", copyIP);
+    }
+
+    /* Platform tabs */
+    var tabs = document.querySelectorAll(".tab");
+    var panels = { "tab-pc": document.getElementById("panel-pc"), "tab-mobile": document.getElementById("panel-mobile") };
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+        Object.keys(panels).forEach(function (key) { panels[key].hidden = key !== tab.id; });
+      });
+    });
+
+    var prog = document.getElementById("progress");
+    function onScroll(){ var h=document.documentElement; var max=h.scrollHeight-h.clientHeight; if(prog&&max>0) prog.style.width=(h.scrollTop/max*100)+"%"; }
+    window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+    var revealEls = document.querySelectorAll("section.block .feat, section.block figure.show, .staff-card, .join-box, details.faq-item, .final");
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion && ("IntersectionObserver" in window)) {
+      revealEls.forEach(function(el){ el.classList.add("rv"); });
+      var io = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }); }, {threshold:0.08});
+      revealEls.forEach(function(el){ io.observe(el); });
+    }
+  })();
+</script>
 </body>
 </html>
